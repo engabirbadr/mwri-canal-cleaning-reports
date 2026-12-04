@@ -1,0 +1,9 @@
+Third-party software notice
+
+SheetJS Community Edition
+Copyright (C) 2013-present SheetJS
+Bundled file: xlsx.full.min.js
+License: Apache License, Version 2.0
+
+The bundled SheetJS file is distributed under the Apache License, Version 2.0.
+See LICENSE.txt for the full license text.
