@@ -41,11 +41,10 @@
 <div class="kpis">
 <article class="kpi" style="--tone:var(--green-soft);--kpi:var(--green)"><div class="kpi-label">الإدارات التي تم العثور عليها</div><div class="kpi-value" id="kpiAdmins">—</div><div class="kpi-foot">من أصل 32 إدارة</div></article>
 <article class="kpi" style="--tone:var(--blue-soft);--kpi:var(--blue)"><div class="kpi-label">إجمالي العقود والعمليات</div><div class="kpi-value" id="kpiContracts">—</div><div class="kpi-foot">كل صف عملية يُحسب مستقلاً</div></article>
-<article class="kpi" style="--tone:var(--gold-soft);--kpi:#96702b"><div class="kpi-label">إجمالي الاعتماد بعد الزيادة</div><div class="kpi-value" id="kpiApproved">—</div><div class="kpi-foot">جنيه — مجموع العمود D</div></article>
 <article class="kpi" style="--tone:#eef0f6;--kpi:#4f5d80"><div class="kpi-label">إجمالي القيمة بعد الترسية</div><div class="kpi-value" id="kpiAwarded">—</div><div class="kpi-foot">جنيه — مجموع العمود H</div></article>
 <article class="kpi" style="--tone:#e9f2f2;--kpi:#27736e"><div class="kpi-label">إجمالي الاعتماد المخصص</div><div class="kpi-value" id="kpiAllocated">—</div><div class="kpi-foot">جنيه — مجموع العمود C</div></article>
-<article class="kpi" style="--tone:#f4edf5;--kpi:#785184"><div class="kpi-label">إجمالي قيمة الزيادة المسجلة</div><div class="kpi-value" id="kpiIncrease">—</div><div class="kpi-foot">جنيه — مجموع العمود E</div></article>
-<article class="kpi" style="--tone:#f1f1ec;--kpi:#5f6945"><div class="kpi-label">إجمالي القيمة بعد التجاوز</div><div class="kpi-value" id="kpiAfterExceed">—</div><div class="kpi-foot" id="kpiAfterExceedFoot">جنيه — مجموع العمود I، دون جمعه مع H</div></article>
+<article class="kpi" style="--tone:#f4edf5;--kpi:#785184"><div class="kpi-label">إجمالي قيم الزيادة للترسية</div><div class="kpi-value" id="kpiIncrease">—</div><div class="kpi-foot">جنيه — مجموع العمود E</div></article>
+<article class="kpi" style="--tone:#f1f1ec;--kpi:#5f6945"><div class="kpi-label">إجمالي قيمة التجاوز</div><div class="kpi-value" id="kpiAfterExceed">—</div><div class="kpi-foot" id="kpiAfterExceedFoot">جنيه — مجموع العمود I، دون جمعه مع H</div></article>
 <article class="kpi" style="--tone:#faeeee;--kpi:var(--red)"><div class="kpi-label">متوسط نسبة التنفيذ</div><div class="kpi-value" id="kpiExecution">—</div><div class="kpi-foot" id="kpiExecutionFoot">متوسط حسابي للعقود ذات النسبة المسجلة</div></article>
 </div>
 <section class="panel infographic-panel" id="executiveInfographicPanel"><div class="panel-head"><h3 class="panel-title">الإنفوجرافيك التنفيذي لموقف عقود التطهيرات</h3><span class="subtle">ملخص بصري يتحدث تلقائيًا مع بيانات التقرير</span></div><div id="executiveInfographic" class="executive-infographic"><div class="subtle">سيظهر الإنفوجرافيك بعد تحليل ملف Excel.</div></div><div class="infographic-actions no-print" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><button class="btn btn-primary" id="downloadInfographicBtn" type="button">تنزيل الإنفوجرافيك PNG</button><span id="infographicExportStatus" class="subtle" role="status" aria-live="polite"></span></div></section>
@@ -149,7 +148,7 @@ function buildExecutiveInfographicSvg(report){
   {label:'الإدارات التي شملها التقرير',value:(metrics.adminsCount||0)+' / 32',accent:'#2f6f58',bg:'#eaf3ed'},
   {label:'إجمالي العقود والعمليات',value:fmtMoney(metrics.contractsCount||0),accent:'#315f79',bg:'#e9f0f4'},
   {label:'متوسط نسبة التنفيذ',value:fmtPct(metrics.averageExecution),accent:'#27736e',bg:'#e8f3f1'},
-  {label:'إجمالي الاعتماد بعد الزيادة',value:fmtMoney(metrics.approvedTotal)+' جنيه',accent:'#96702b',bg:'#f5f0e5'}
+  {label:'إجمالي قيمة الترسية',value:fmtMoney(metrics.awardedTotal)+' جنيه',accent:'#96702b',bg:'#f5f0e5'}
  ];
  let svg=['<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">',
  '<defs><linearGradient id="canalHeader" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#214f40"/><stop offset="1" stop-color="#2f6f58"/></linearGradient></defs>',
@@ -223,7 +222,7 @@ async function exportExecutiveInfographicPng(){
   const png=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('تعذر إنشاء ملف PNG.')),'image/png'));
   pngUrl=URL.createObjectURL(png);
   const link=document.createElement('a');
-  link.href=pngUrl;link.download='إنفوجرافيك_عقود_التطهيرات_'+(activeReport.period||'التقرير')+'.png';
+  link.href=pngUrl;link.download='الموقف_الإجمالى_لعقود_التطهيرات_'+(activeReport.period||'التقرير')+'.png';
   document.body.appendChild(link);link.click();link.remove();
   status.textContent='تم تنزيل الإنفوجرافيك PNG بنجاح.';
  }catch(error){
@@ -237,7 +236,7 @@ async function exportExecutiveInfographicPng(){
 }
 
 function render(){let ym=$('periodMonth').value||'2026-12';let reportDate=lastDayOfMonth(ym);let summary=getSummary(records);let admins=byAdmin(records);let due=records.map(r=>({...r,dueClass:classifyDue(r,reportDate)}));let overdue=due.filter(r=>r.dueClass==='overdue'),four=due.filter(r=>r.dueClass==='four'),five=due.filter(r=>r.dueClass==='five');let q=audit(records,reportDate,parserWarnings,adminSeen);
-$('dashboard').style.display='block';$('periodLabel').textContent='تقرير '+monthLabel(ym)+' — تاريخ القياس '+fmtDate(reportDate);$('kpiAdmins').textContent=admins.length+' / 32';$('kpiContracts').textContent=records.length.toLocaleString('en-US');$('kpiApproved').textContent=fmtMoney(summary.sums.approved.sum);$('kpiAwarded').textContent=fmtMoney(summary.sums.awarded.sum);$('kpiAllocated').textContent=fmtMoney(summary.sums.allocated.sum);$('kpiIncrease').textContent=fmtMoney(summary.sums.increase.sum);$('kpiAfterExceed').textContent=fmtMoney(summary.sums.afterExceed.sum);$('kpiAfterExceedFoot').textContent='جنيه — متاح في '+summary.sums.afterExceed.count+' عقدًا؛ دون جمعه مع H';$('kpiExecution').textContent=fmtPct(summary.avgExecution);$('kpiExecutionFoot').textContent='متوسط '+records.filter(r=>r.execution!==null).length+' عقدًا من أصل '+records.length;
+$('dashboard').style.display='block';$('periodLabel').textContent='تقرير '+monthLabel(ym)+' — تاريخ القياس '+fmtDate(reportDate);$('kpiAdmins').textContent=admins.length+' / 32';$('kpiContracts').textContent=records.length.toLocaleString('en-US');$('kpiAwarded').textContent=fmtMoney(summary.sums.awarded.sum);$('kpiAllocated').textContent=fmtMoney(summary.sums.allocated.sum);$('kpiIncrease').textContent=fmtMoney(summary.sums.increase.sum);$('kpiAfterExceed').textContent=fmtMoney(summary.sums.afterExceed.sum);$('kpiAfterExceedFoot').textContent='جنيه — متاح في '+summary.sums.afterExceed.count+' عقدًا؛ دون جمعه مع H';$('kpiExecution').textContent=fmtPct(summary.avgExecution);$('kpiExecutionFoot').textContent='متوسط '+records.filter(r=>r.execution!==null).length+' عقدًا من أصل '+records.length;
 $('alertOverdue').textContent=overdue.length.toLocaleString('en-US');$('alertFour').textContent=four.length.toLocaleString('en-US');$('alertFive').textContent=five.length.toLocaleString('en-US');
 $('statusChart').innerHTML=renderStatusBars(records);
 renderTableRows('adminTable',admins.sort((a,b)=>a.name.localeCompare(b.name,'ar')).map((a,i)=>'<tr data-admin-id="'+esc(a.id)+'" class="admin-select-row" tabindex="0" title="اختاري الإدارة لعرض عملياتها ومقارنة نسب التنفيذ"><td class="num">'+(i+1)+'</td><td>'+esc(a.name)+'</td><td class="num">'+a.count+'</td><td class="num">'+fmtMoney(a.allocated)+'</td><td class="num">'+fmtMoney(a.approved)+'</td><td class="num">'+fmtMoney(a.awarded)+'</td><td class="num">'+fmtMoney(a.afterExceed)+'</td><td class="num">'+fmtPct(a.avgPlanned)+'</td><td class="num">'+fmtPct(a.avgIssued)+'</td><td class="num">'+fmtPct(a.avgExecution)+'</td></tr>').join(''));
