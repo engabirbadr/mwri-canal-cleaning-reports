@@ -121,7 +121,7 @@ async function exportManagerInfographic(){
   await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('تعذر تجهيز الصورة.'));image.src=svgUrl});
   const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');if(!ctx)throw new Error('تعذر إنشاء الصورة.');ctx.fillStyle='#f3f6f4';ctx.fillRect(0,0,W,H);ctx.drawImage(image,0,0,W,H);
   const png=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('تعذر إنشاء PNG.')),'image/png'));pngUrl=URL.createObjectURL(png);
-  const a=document.createElement('a');a.href=pngUrl;a.download='الموقف_الإجمالى_لعقود_التطهيرات_'+(report.period||'التقرير')+'.png';document.body.appendChild(a);a.click();a.remove();status.textContent='تم تنزيل الموقف الإجمالى لعقود التطهيرات.';
+  const a=document.createElement('a');a.href=pngUrl;a.download='الموقف_الإجمالى_لعقود_التطهيرات.png';document.body.appendChild(a);a.click();a.remove();status.textContent='تم تنزيل الموقف الإجمالى لعقود التطهيرات.';
  }catch(err){status.textContent='تعذر التصدير: '+(err.message||'خطأ غير معروف');}
  finally{if(svgUrl)URL.revokeObjectURL(svgUrl);if(pngUrl)setTimeout(()=>URL.revokeObjectURL(pngUrl),1000);button.disabled=false;}
 }
