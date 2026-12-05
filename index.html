@@ -144,7 +144,7 @@ function renderExecutiveInfographic(report){let m=report.metrics||{},dist=report
 function buildExecutiveInfographicSvg(report){
  const W=3200,H=2050,metrics=report.metrics||{},dist=Array.isArray(report.statusDistribution)?report.statusDistribution:[],
  maxCount=Math.max(1,...dist.map(x=>Number(x.count)||0));
- const text=(x,y,value,size,color,weight=600,anchor='end')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" direction="rtl" unicode-bidi="plaintext" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+esc(value)+'</text>';
+ const text=(x,y,value,size,color,weight=600,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" direction="rtl" unicode-bidi="plaintext" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+esc(value)+'</text>';
  const cards=[
   {label:'الإدارات التي شملها التقرير',value:(metrics.adminsCount||0)+' / 32',accent:'#2f6f58',bg:'#eaf3ed'},
   {label:'إجمالي العقود والعمليات',value:fmtMoney(metrics.contractsCount||0),accent:'#315f79',bg:'#e9f0f4'},
